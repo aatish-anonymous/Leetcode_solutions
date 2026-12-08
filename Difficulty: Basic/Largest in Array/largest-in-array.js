@@ -5,20 +5,15 @@ class Solution {
 
     * @returns number
     */
-    largest(arr){
-        
-    let larger = arr[0];
-    
-    for (let i=1; i<=arr.length; i++){
-        if(arr[i]>larger){
-            larger = arr[i];
+    largest(arr) {
+        // code here
+        let largestElement = arr[0];
+        for(let i=1;  i<arr.length; i++){
+            if(arr[i]>largestElement){
+                largestElement = arr[i];
+            }
         }
         
-       }
-    return larger;
-   }
-   
+        return largestElement;
+    }
 }
-  
-  
-  
