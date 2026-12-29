@@ -1,18 +1,26 @@
-// User function Template for javascript
 /**
  * @param {string} s
  * @returns {string}
  */
 
 class Solution {
-    // Function to convert the given string to Camel Case
     convertToCamelCase(s) {
         // code here
-       let words = s.split(" ").filter(word => word !== "");;
-       
-       for(let i=1; i<words.length; i++){
-           words[i] = words[i][0].toUpperCase() + words[i].slice(1);
-       }
-       return words.join("")
+        
+        let result ='';
+        let capitalizeNext = false;
+        for(let i=0; i<s.length; i++){
+            if(s[i] === " "){
+              capitalizeNext = true;  
+            }else if(capitalizeNext === true){
+                result += s[i].toUpperCase();
+                capitalizeNext = false;
+            }else{
+                result += s[i];
+            }
+        }
+        
+        return result;
+        
     }
 }
